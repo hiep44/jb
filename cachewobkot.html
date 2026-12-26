@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="vi" manifest="wobkot.manifest">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AUTO JAILBREAK PS4 - KENNY YOON</title>
+  <style>
+    :root {
+      --bg-color: #0b0f19;
+      --card-bg: #111827;
+      --card-border: #1f293d;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+      --accent-blue: #0084ff;
+      --accent-red: #ef4444;
+      --accent-green: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      background: transparent;
+      text-align: center;
+    }
+
+    .header {
+      margin-bottom: 25px;
+    }
+
+    .header h1 {
+      color: var(--accent-blue);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .header p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .info-label {
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .info-value {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .info-value.ok {
+      color: var(--accent-green);
+    }
+
+    .info-value.error {
+      color: var(--accent-red);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>AUTO JAILBREAK PS4 - KENNY YOON</h1>
+      <p>HỖ TRỢ FW [5.05] 7.00 - 14.02</p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">MỤC TIÊU</div>
+      <div class="info-value">Cache ngoại tuyến FW 9.00 - 14.02</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">TẢI TRỌNG</div>
+      <div class="info-value">GoldHEN v2.4b19.3</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">NGÀY CẬP NHẬT</div>
+      <div class="info-value">12/12/2026</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">TRẠNG THÁI</div>
+      <div class="info-value" id="msgs">Đang bắt đầu cài đặt Cache...</div>
+    </div>
+  </div>
+
+  <script>
+    try { if (window.gc) window.gc(); } catch (e) {}
+
+    try {
+      history.replaceState(null, null, "index.html");
+      var histlength = history.length;
+      history.go(-histlength);
+    } catch (e) {}
+
+    var msgs = document.getElementById("msgs");
+    var lastPct = -1;
+
+    function setMsg(text, cls) {
+      if (!msgs) return;
+      msgs.textContent = text;
+      msgs.className = "info-value" + (cls ? " " + cls : "");
+    }
+
+    function DLProgress(e) {
+      if (e && e.total) {
+        var percent = Math.round(e.loaded / e.total * 100);
+        if (percent !== lastPct) {
+          lastPct = percent;
+          setMsg("Đang cài đặt Cache ngoại tuyến: " + percent + "%", "");
+        }
+      }
+    }
+
+    function DisplayCacheProgress() {
+      setMsg("Cài đặt Cache thành công ✔", "ok");
+      setTimeout(function () {
+        setMsg("Hãy đóng và mở lại trình duyệt...", "ok");
+      }, 1500);
+    }
+
+    var ac = window.applicationCache;
+    if (!ac) {
+      setMsg("Trình duyệt không hỗ trợ Cache ngoại tuyến", "error");
+    } else {
+      ac.addEventListener("progress", DLProgress, false);
+      ac.oncached = function () { DisplayCacheProgress(); };
+      ac.onupdateready = function () { DisplayCacheProgress(); };
+      ac.onerror = function () {
+        setMsg("Lỗi cài đặt Cache! - Hãy xóa dữ liệu và mở lại trình duyệt...", "error");
+      };
+    }
+  </script>
+</body>
+</html>

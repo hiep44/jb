@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AUTO JAILBREAK PS4 - KENNY YOON</title>
+  <style>
+    :root {
+      --bg-color: #0b0f19;
+      --card-bg: #111827;
+      --card-border: #1f293d;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+      --accent-blue: #0084ff;
+      --accent-red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      background: transparent;
+      text-align: center;
+    }
+
+    .header {
+      margin-bottom: 25px;
+    }
+
+    .header h1 {
+      color: var(--accent-blue);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .header p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .info-label {
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .info-value {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    .info-value.error {
+      color: var(--accent-red);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>AUTO JAILBREAK PS4 - KENNY YOON</h1>
+      <p>HỖ TRỢ FW [5.05] 7.00 - 14.02</p>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">FIRMWARE</div>
+      <div class="info-value" id="fw-val">Đang kiểm tra...</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">TẢI TRỌNG</div>
+      <div class="info-value">GoldHEN v2.4b19.3</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">NGÀY CẬP NHẬT</div>
+      <div class="info-value">24/12/2026</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">TRẠNG THÁI</div>
+      <div class="info-value" id="msgs">Đang tải GoldHEN v2.4b19.3... Vui lòng chờ</div>
+    </div>
+  </div>
+
+  <script>
+    try { if (window.gc) window.gc(); } catch (e) { }
+
+    var uaFull = navigator.userAgent;
+    var match = uaFull.match(/PlayStation 4[ /]([\d.]+)/i);
+    var isPS4 = match !== null;
+    var fwVersion = isPS4 ? match[1] : "Unknown";
+    var fwNum = parseFloat(fwVersion);
+
+    var msgs = document.getElementById("msgs");
+    var fwVal = document.getElementById("fw-val");
+
+    function onScriptError() {
+      msgs.className = "info-value error";
+      msgs.textContent = "Không tìm thấy nội dung! - Xóa dữ liệu duyệt web và cài lại Cache...";
+    }
+
+    function showUnsupported() {
+      fwVal.className = "info-value error";
+      msgs.className = "info-value error";
+      msgs.textContent = "Firmware không được hỗ trợ: " + fwVersion;
+    }
+
+    if (!isPS4) {
+      fwVal.className = "info-value error";
+      fwVal.textContent = "Không phải PS4";
+      msgs.className = "info-value error";
+      msgs.textContent = "Chỉ hỗ trợ máy PS4 FW 5.05 đến 14.02";
+    } else {
+      fwVal.textContent = "PS4 " + fwVersion;
+
+      if (window.applicationCache && window.applicationCache.status == 0) {
+        if (fwNum == 5.05 || fwNum == 5.07) {
+          window.location.replace("cache505.html");
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+          window.location.replace("cache700.html");
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+          window.location.replace("cachewobkot.html");
+        } else {
+          showUnsupported();
+        }
+      } else {
+        var script = null;
+        if (fwNum == 5.05 || fwNum == 5.07) {
+          script = document.createElement("script");
+          script.src = "505/exploit.js";
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+          script = document.createElement("script");
+          script.type = "module";
+          script.src = "700/alert.js";
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+          script = document.createElement("script");
+          script.src = "wobkot/main.js";
+        } else {
+          showUnsupported();
+        }
+
+        if (script) {
+          script.onerror = onScriptError;
+          document.head.appendChild(script);
+        }
+      }
+    }
+  </script>
+</body>
+
+</html>
