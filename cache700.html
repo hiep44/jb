@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>HIEP44 • PS4 OFFLINE CACHE</title>
+  <title>HIEP44 • PS4 CLASSIC XMB CACHE</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,8 +13,8 @@
     }
 
     body {
-      background-color: #070a10;
-      color: #e2e8f0;
+      background-color: #040b18;
+      color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
       display: -webkit-flex;
@@ -29,184 +29,222 @@
       overflow: hidden;
     }
 
-    .hud {
+    .xmb-shell {
       width: 100%;
-      max-width: 700px;
-      background: #0d121c;
-      border: 1px solid #1e293b;
-      border-top: 3px solid #00e5ff;
-      border-radius: 12px;
-      padding: 22px 24px;
+      max-width: 780px;
+      background: #08142b;
+      border: 1px solid #163a75;
+      border-radius: 14px;
+      overflow: hidden;
     }
 
-    .topbar {
+    .xmb-top {
+      background: #003791;
+      padding: 14px 22px;
+      border-bottom: 2px solid #0070d1;
       display: table;
       width: 100%;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid #1e293b;
     }
 
-    .brand {
+    .xmb-brand {
       display: table-cell;
       vertical-align: middle;
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 1.6px;
-      color: #00e5ff;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
+      color: #ffffff;
     }
 
-    .pill-wrap {
+    .xmb-brand span {
+      color: #7dd3fc;
+    }
+
+    .ps-symbols {
       display: table-cell;
       vertical-align: middle;
       text-align: right;
     }
 
-    .pill {
-      display: inline-block;
-      padding: 4px 10px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #f59e0b;
-      background: #1c1507;
-      border: 1px solid #78350f;
-      border-radius: 6px;
-      letter-spacing: 0.6px;
+    .ps-symbols svg {
+      width: 18px;
+      height: 18px;
+      margin-left: 10px;
+      vertical-align: middle;
     }
 
-    .hero {
-      margin-bottom: 20px;
-    }
-
-    .hero h1 {
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: 0.8px;
-      color: #f8fafc;
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .hero h1 span {
-      color: #00e5ff;
-    }
-
-    .hero p {
-      font-size: 13px;
-      font-weight: 600;
-      color: #94a3b8;
-    }
-
-    .meta {
+    .xmb-body {
       display: table;
       width: 100%;
       table-layout: fixed;
-      background: #090d15;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      margin-bottom: 14px;
     }
 
-    .cell {
+    .col-left {
       display: table-cell;
-      padding: 12px 14px;
-      border-right: 1px solid #1e293b;
-      vertical-align: top;
+      width: 40%;
+      background: #061b40;
+      border-right: 1px solid #163a75;
+      padding: 24px 20px;
+      vertical-align: middle;
     }
 
-    .cell:last-child {
-      border-right: none;
-    }
-
-    .k {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      color: #64748b;
+    .sys-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      color: #7dd3fc;
       text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .fw-hero {
+      font-size: 22px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .gold-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      background: #231804;
+      border: 1px solid #b45309;
+      border-radius: 6px;
+      color: #fbbf24;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .meta-line {
+      font-size: 12px;
+      color: #93c5fd;
+      line-height: 1.7;
+    }
+
+    .meta-line b {
+      color: #ffffff;
+    }
+
+    .col-right {
+      display: table-cell;
+      width: 60%;
+      padding: 24px 22px;
+      vertical-align: middle;
+    }
+
+    .title-main {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #ffffff;
       margin-bottom: 4px;
+      text-transform: uppercase;
     }
 
-    .v {
-      font-size: 14px;
-      font-weight: 700;
-      color: #f1f5f9;
+    .title-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      font-weight: 600;
+      margin-bottom: 18px;
     }
 
-    .v.cyan {
-      color: #00e5ff;
-    }
-
-    .v.gold {
-      color: #f59e0b;
-    }
-
-    .console {
-      background: #090d15;
-      border: 1px solid #1e293b;
-      border-left: 4px solid #00e5ff;
+    .status-panel {
+      background: #040b18;
+      border: 1px solid #163a75;
+      border-left: 4px solid #0070d1;
       border-radius: 8px;
-      padding: 14px 16px;
+      padding: 16px;
+    }
+
+    .status-k {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      margin-bottom: 5px;
     }
 
     .info-value {
       font-size: 15px;
       font-weight: 700;
-      color: #f8fafc;
+      color: #ffffff;
+      line-height: 1.4;
     }
 
     .info-value.ok {
-      color: #22c55e;
+      color: #34d399;
     }
 
     .info-value.error {
-      color: #ef4444;
+      color: #f87171;
     }
 
-    .foot {
-      margin-top: 14px;
+    .xmb-foot {
+      background: #050d1d;
+      border-top: 1px solid #163a75;
+      padding: 10px 22px;
+      display: table;
+      width: 100%;
       font-size: 11px;
+      color: #64748b;
       font-weight: 600;
-      color: #475569;
+    }
+
+    .foot-l {
+      display: table-cell;
+      text-align: left;
+    }
+
+    .foot-r {
+      display: table-cell;
       text-align: right;
+      color: #7dd3fc;
     }
   </style>
 </head>
 
 <body>
-  <div class="hud">
-    <div class="topbar">
-      <div class="brand">HIEP44 // OFFLINE CACHE</div>
-      <div class="pill-wrap"><span class="pill">GoldHEN v2.4b19.3</span></div>
-    </div>
-
-    <div class="hero">
-      <h1><span>CÀI ĐẶT</span> CACHE NGOẠI TUYẾN</h1>
-      <p>Lưu dữ liệu vào trình duyệt PS4 để chạy không cần mạng</p>
-    </div>
-
-    <div class="meta">
-      <div class="cell">
-        <div class="k">MỤC TIÊU</div>
-        <div class="v cyan">Cache ngoại tuyến FW 7.00 - 8.52</div>
-      </div>
-      <div class="cell">
-        <div class="k">TẢI TRỌNG</div>
-        <div class="v gold">GoldHEN 2.4b19.3</div>
-      </div>
-      <div class="cell">
-        <div class="k">CẬP NHẬT</div>
-        <div class="v">29/12/2026</div>
+  <div class="xmb-shell">
+    <div class="xmb-top">
+      <div class="xmb-brand">HIEP44 <span>// OFFLINE CACHE</span></div>
+      <div class="ps-symbols">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polygon points="12,4 21,20 3,20"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5"><circle cx="12" cy="12" r="8"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2.5"><rect x="5" y="5" width="14" height="14"/></svg>
       </div>
     </div>
 
-    <div class="console" id="status-box">
-      <div class="k">&gt; TIẾN TRÌNH CACHE</div>
-      <div class="info-value" id="msgs">Đang bắt đầu cài đặt Cache...</div>
+    <div class="xmb-body">
+      <div class="col-left">
+        <div class="sys-tag">MỤC TIÊU CACHE</div>
+        <div class="fw-hero">Cache ngoại tuyến FW 7.00 - 8.52</div>
+        <div class="gold-badge">GoldHEN v2.4b19.3</div>
+        <div class="meta-line">
+          Cập nhật: <b>29/12/2026</b><br>
+          Chế độ: <b>Cài đặt Offline</b>
+        </div>
+      </div>
+
+      <div class="col-right">
+        <div class="title-main">CÀI ĐẶT CACHE NGOẠI TUYẾN</div>
+        <div class="title-sub">Lưu dữ liệu vào trình duyệt PS4 để kích hoạt không cần Internet</div>
+
+        <div class="status-panel" id="status-box">
+          <div class="status-k">TIẾN TRÌNH CACHE</div>
+          <div class="info-value" id="msgs">Đang bắt đầu cài đặt Cache...</div>
+        </div>
+      </div>
     </div>
 
-    <div class="foot">hiep44.github.io/jb</div>
+    <div class="xmb-foot">
+      <div class="foot-l">Pro Console Host • Lightweight WebKit Engine</div>
+      <div class="foot-r">hiep44.github.io/jb</div>
+    </div>
   </div>
 
   <script>
@@ -227,7 +265,7 @@
       msgs.textContent = text;
       msgs.className = "info-value" + (cls ? " " + cls : "");
       if (statusBox) {
-        if (cls === "ok") statusBox.style.borderLeftColor = "#22c55e";
+        if (cls === "ok") statusBox.style.borderLeftColor = "#10b981";
         else if (cls === "error") statusBox.style.borderLeftColor = "#ef4444";
       }
     }
