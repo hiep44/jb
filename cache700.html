@@ -4,8 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>HIEP44 • PS4 AUTO JAILBREAK</title>
+  <title>AUTO JAILBREAK PS4 - HIEP44</title>
   <style>
+    :root {
+      --bg-color: #06090f;
+      --card-bg: #0d131f;
+      --card-border: #1e2d45;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+      --accent-blue: #00e5ff;
+      --accent-red: #ef4444;
+      --accent-green: #22c55e;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -15,217 +26,108 @@
     }
 
     body {
-      background-color: #06090f;
-      color: #f8fafc;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
-      display: -webkit-flex;
       display: flex;
-      -webkit-flex-direction: column;
       flex-direction: column;
-      -webkit-justify-content: center;
       justify-content: center;
-      -webkit-align-items: center;
       align-items: center;
       padding: 20px;
       overflow: hidden;
     }
 
-    .panel {
+    .container {
       width: 100%;
-      max-width: 660px;
-      background: #0d131f;
-      border: 1px solid #1e2d45;
-      border-top: 3px solid #00e5ff;
-      border-radius: 14px;
-      padding: 24px 22px 18px;
+      max-width: 650px;
+      background: transparent;
+      text-align: center;
     }
 
     .header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-
-    .brand-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      background: #0b2230;
-      border: 1px solid #155e75;
-      color: #00e5ff;
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 25px;
     }
 
     .header h1 {
+      color: var(--accent-blue);
       font-size: 24px;
       font-weight: 800;
       letter-spacing: 1px;
-      text-transform: uppercase;
-      color: #f8fafc;
       margin-bottom: 6px;
-    }
-
-    .header h1 span {
-      color: #f59e0b;
+      text-transform: uppercase;
     }
 
     .header p {
-      color: #8b9bb4;
-      font-size: 13px;
+      color: var(--text-secondary);
+      font-size: 14px;
       font-weight: 600;
     }
 
-    .grid {
-      display: -webkit-flex;
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 12px;
       display: flex;
-      -webkit-flex-wrap: wrap;
-      flex-wrap: wrap;
-      margin: 0 -6px 6px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
-    .tile-wrap {
-      width: 50%;
-      padding: 0 6px 12px;
-    }
-
-    .tile {
-      background: #111a2b;
-      border: 1px solid #1e2d45;
-      border-radius: 10px;
-      padding: 13px 15px;
-      text-align: left;
-    }
-
-    .tile-label {
-      color: #8b9bb4;
-      font-size: 11px;
+    .info-label {
+      color: var(--text-secondary);
       font-weight: 700;
-      letter-spacing: 0.8px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-
-    .tile-value {
-      font-size: 15px;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .tile-value.gold {
-      color: #f59e0b;
-    }
-
-    .tile-value.cyan {
-      color: #00e5ff;
-    }
-
-    .status-box {
-      background: #111a2b;
-      border: 1px solid #1e2d45;
-      border-left: 4px solid #00e5ff;
-      border-radius: 10px;
-      padding: 14px 16px;
-    }
-
-    .status-label {
-      color: #8b9bb4;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      margin-bottom: 4px;
+      white-space: nowrap;
     }
 
     .info-value {
       font-weight: 700;
       font-size: 15px;
-      color: #f8fafc;
+      color: var(--text-primary);
+      text-align: right;
     }
 
     .info-value.ok {
-      color: #22c55e;
+      color: var(--accent-green);
     }
 
     .info-value.error {
-      color: #ef4444;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: #1e2d45;
-      border-radius: 999px;
-      margin-top: 10px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #00e5ff;
-      border-radius: 999px;
-    }
-
-    .footer {
-      margin-top: 14px;
-      text-align: center;
-      font-size: 12px;
-      color: #64748b;
+      color: var(--accent-red);
     }
   </style>
 </head>
 
 <body>
-  <div class="panel">
+  <div class="container">
     <div class="header">
-      <div class="brand-badge">HIEP44 • OFFLINE CACHE</div>
-      <h1>PS4 AUTO <span>JAILBREAK</span></h1>
-      <p>HỖ TRỢ FW 5.05 &amp; 7.00 – 14.02 • AUTO EXPLOIT</p>
+      <h1>AUTO JAILBREAK PS4 - HIEP44</h1>
+      <p>HỖ TRỢ FW [5.05] 7.00 - 14.02</p>
     </div>
 
-    <div class="grid">
-      <div class="tile-wrap">
-        <div class="tile">
-          <div class="tile-label">MỤC TIÊU</div>
-          <div class="tile-value cyan">Cache ngoại tuyến FW 7.00 - 8.52</div>
-        </div>
-      </div>
-
-      <div class="tile-wrap">
-        <div class="tile">
-          <div class="tile-label">PAYLOAD</div>
-          <div class="tile-value gold">GoldHEN v2.4b19.3</div>
-        </div>
-      </div>
-
-      <div class="tile-wrap">
-        <div class="tile">
-          <div class="tile-label">CẬP NHẬT</div>
-          <div class="tile-value">28/12/2026</div>
-        </div>
-      </div>
-
-      <div class="tile-wrap">
-        <div class="tile">
-          <div class="tile-label">CHẾ ĐỘ</div>
-          <div class="tile-value">Cài đặt Offline</div>
-        </div>
-      </div>
+    <div class="info-card">
+      <div class="info-label">MỤC TIÊU</div>
+      <div class="info-value">Cache ngoại tuyến FW 7.00 - 8.52</div>
     </div>
 
-    <div class="status-box" id="status-box">
-      <div class="status-label">TIẾN TRÌNH CACHE</div>
+    <div class="info-card">
+      <div class="info-label">TẢI TRỌNG</div>
+      <div class="info-value">GoldHEN v2.4b19.3</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">NGÀY CẬP NHẬT</div>
+      <div class="info-value">29/12/2026</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">TRẠNG THÁI</div>
       <div class="info-value" id="msgs">Đang bắt đầu cài đặt Cache...</div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progress-fill"></div>
-      </div>
     </div>
-
-    <div class="footer">Hosted by hiep44 • github.com/hiep44/jb</div>
   </div>
 
   <script>
@@ -238,18 +140,12 @@
     } catch (e) { }
 
     var msgs = document.getElementById("msgs");
-    var progressFill = document.getElementById("progress-fill");
-    var statusBox = document.getElementById("status-box");
     var lastPct = -1;
 
     function setMsg(text, cls) {
       if (!msgs) return;
       msgs.textContent = text;
       msgs.className = "info-value" + (cls ? " " + cls : "");
-      if (statusBox) {
-        if (cls === "ok") statusBox.style.borderLeftColor = "#22c55e";
-        else if (cls === "error") statusBox.style.borderLeftColor = "#ef4444";
-      }
     }
 
     function DLProgress(e) {
@@ -257,17 +153,12 @@
         var percent = Math.round(e.loaded / e.total * 100);
         if (percent !== lastPct) {
           lastPct = percent;
-          if (progressFill) progressFill.style.width = percent + "%";
           setMsg("Đang cài đặt Cache ngoại tuyến: " + percent + "%", "");
         }
       }
     }
 
     function DisplayCacheProgress() {
-      if (progressFill) {
-        progressFill.style.width = "100%";
-        progressFill.style.background = "#22c55e";
-      }
       setMsg("Cài đặt Cache thành công ✔", "ok");
       setTimeout(function () {
         setMsg("Hãy đóng và mở lại trình duyệt...", "ok");
