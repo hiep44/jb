@@ -6,33 +6,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>AUTO JAILBREAK PS4 - HIEP44</title>
   <style>
-    :root {
-      --bg-color: #06090f;
-      --card-bg: #0d131f;
-      --card-border: #1e2d45;
-      --text-primary: #ffffff;
-      --text-secondary: #9ca3af;
-      --accent-blue: #00e5ff;
-      --accent-red: #ef4444;
-      --accent-green: #22c55e;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      user-select: none;
-      -webkit-user-select: none;
     }
 
     body {
-      background-color: var(--bg-color);
-      color: var(--text-primary);
+      background-color: #06090f;
+      color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
+      display: -webkit-flex;
       display: flex;
+      -webkit-flex-direction: column;
       flex-direction: column;
+      -webkit-justify-content: center;
       justify-content: center;
+      -webkit-align-items: center;
       align-items: center;
       padding: 20px;
       overflow: hidden;
@@ -41,16 +32,15 @@
     .container {
       width: 100%;
       max-width: 650px;
-      background: transparent;
       text-align: center;
     }
 
     .header {
-      margin-bottom: 25px;
+      margin-bottom: 24px;
     }
 
     .header h1 {
-      color: var(--accent-blue);
+      color: #00e5ff;
       font-size: 24px;
       font-weight: 800;
       letter-spacing: 1px;
@@ -59,25 +49,27 @@
     }
 
     .header p {
-      color: var(--text-secondary);
+      color: #9ca3af;
       font-size: 14px;
       font-weight: 600;
     }
 
     .info-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
+      background: #0d131f;
+      border: 1px solid #1e2d45;
       border-radius: 10px;
       padding: 16px 20px;
       margin-bottom: 12px;
+      display: -webkit-flex;
       display: flex;
+      -webkit-justify-content: space-between;
       justify-content: space-between;
+      -webkit-align-items: center;
       align-items: center;
-      gap: 12px;
     }
 
     .info-label {
-      color: var(--text-secondary);
+      color: #9ca3af;
       font-weight: 700;
       font-size: 14px;
       letter-spacing: 0.5px;
@@ -88,16 +80,17 @@
     .info-value {
       font-weight: 700;
       font-size: 15px;
-      color: var(--text-primary);
+      color: #ffffff;
       text-align: right;
+      margin-left: 12px;
     }
 
     .info-value.ok {
-      color: var(--accent-green);
+      color: #22c55e;
     }
 
     .info-value.error {
-      color: var(--accent-red);
+      color: #ef4444;
     }
   </style>
 </head>
@@ -171,7 +164,19 @@
     } else {
       ac.addEventListener("progress", DLProgress, false);
       ac.oncached = function () { DisplayCacheProgress(); };
-      ac.onupdateready = function () { DisplayCacheProgress(); };
+      ac.onupdateready = function () {
+        try { ac.swapCache(); } catch (e) { }
+        DisplayCacheProgress();
+      };
+      ac.onnoupdate = function () {
+        setMsg("Cache đã sẵn sàng ✔", "ok");
+        setTimeout(function () {
+          window.location.replace("index.html");
+        }, 800);
+      };
+      ac.onobsolete = function () {
+        setMsg("Cache đã cũ - Hãy xóa dữ liệu duyệt web và tải lại...", "error");
+      };
       ac.onerror = function () {
         setMsg("Lỗi cài đặt Cache! - Hãy xóa dữ liệu và mở lại trình duyệt...", "error");
       };
