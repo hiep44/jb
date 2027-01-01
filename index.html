@@ -4,292 +4,124 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>HIEP44 • PS4 CLASSIC XMB</title>
+  <title>HIEP44 • PS4 AUTO JAILBREAK</title>
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     body {
-      background: #040b18 url("bg.jpg") center center / cover no-repeat;
-      color: #f8fafc;
+      background-color: #040b18;
+      color: #ffffff;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
-      display: -webkit-flex;
       display: flex;
-      -webkit-flex-direction: column;
       flex-direction: column;
-      -webkit-justify-content: center;
       justify-content: center;
-      -webkit-align-items: center;
       align-items: center;
       padding: 20px;
       overflow: hidden;
     }
 
-    .xmb-shell {
+    .container {
       width: 100%;
-      max-width: 780px;
-      background: rgba(8, 20, 43, 0.70);
+      max-width: 650px;
+      background: #08142b;
       border: 1px solid #163a75;
-      border-radius: 14px;
-      overflow: hidden;
+      border-top: 4px solid #0070d1;
+      border-radius: 12px;
+      padding: 22px;
+      text-align: center;
     }
 
-    .xmb-top {
-      background: rgba(0, 55, 145, 0.82);
-      padding: 14px 22px;
-      border-bottom: 2px solid #0070d1;
-      display: table;
-      width: 100%;
+    .header {
+      background: #003791;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
     }
 
-    .xmb-brand {
-      display: table-cell;
-      vertical-align: middle;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      text-transform: uppercase;
+    .header h1 {
       color: #ffffff;
-    }
-
-    .xmb-brand span {
-      color: #7dd3fc;
-    }
-
-    .ps-symbols {
-      display: table-cell;
-      vertical-align: middle;
-      text-align: right;
-    }
-
-    .ps-symbols svg {
-      width: 18px;
-      height: 18px;
-      margin-left: 10px;
-      vertical-align: middle;
-    }
-
-    .xmb-body {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-    }
-
-    .col-left {
-      display: table-cell;
-      width: 40%;
-      background: rgba(6, 27, 64, 0.68);
-      border-right: 1px solid #163a75;
-      padding: 24px 20px;
-      vertical-align: middle;
-    }
-
-    .sys-tag {
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 1.4px;
-      color: #7dd3fc;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .fw-hero {
-      font-size: 28px;
-      font-weight: 900;
-      color: #ffffff;
-      margin-bottom: 14px;
-      line-height: 1.15;
-    }
-
-    .fw-hero.error {
-      color: #f87171;
       font-size: 22px;
-    }
-
-    .gold-badge {
-      display: inline-block;
-      padding: 5px 12px;
-      background: #231804;
-      border: 1px solid #b45309;
-      border-radius: 6px;
-      color: #fbbf24;
-      font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      margin-bottom: 16px;
-    }
-
-    .meta-line {
-      font-size: 12px;
-      color: #93c5fd;
-      line-height: 1.7;
-    }
-
-    .meta-line b {
-      color: #ffffff;
-    }
-
-    .col-right {
-      display: table-cell;
-      width: 60%;
-      padding: 24px 22px;
-      vertical-align: middle;
-    }
-
-    .title-main {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      color: #ffffff;
+      letter-spacing: 1px;
       margin-bottom: 4px;
       text-transform: uppercase;
     }
 
-    .title-sub {
-      font-size: 12px;
-      color: #94a3b8;
+    .header p {
+      color: #93c5fd;
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 18px;
     }
 
-    .steps {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-      margin-bottom: 16px;
-    }
-
-    .step {
-      display: table-cell;
-      padding: 9px 8px;
-      background: rgba(5, 13, 29, 0.74);
+    .info-card {
+      background: #061b40;
       border: 1px solid #163a75;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748b;
-    }
-
-    .step:first-child {
-      border-radius: 8px 0 0 8px;
-    }
-
-    .step:last-child {
-      border-radius: 0 8px 8px 0;
-    }
-
-    .step.active {
-      background: rgba(0, 55, 145, 0.82);
-      border-color: #0070d1;
-      color: #ffffff;
-    }
-
-    .step.done {
-      background: #06281e;
-      border-color: #10b981;
-      color: #34d399;
-    }
-
-    .status-panel {
-      background: rgba(4, 11, 24, 0.78);
-      border: 1px solid #163a75;
-      border-left: 4px solid #0070d1;
       border-radius: 8px;
-      padding: 14px 16px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .status-k {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 1.2px;
-      color: #7dd3fc;
+    .info-label {
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
-      margin-bottom: 5px;
+      white-space: nowrap;
     }
 
     .info-value {
-      font-size: 15px;
       font-weight: 700;
+      font-size: 15px;
       color: #ffffff;
-      line-height: 1.4;
+      text-align: right;
+    }
+
+    .info-value.gold {
+      color: #fbbf24;
     }
 
     .info-value.error {
       color: #f87171;
     }
-
-    .xmb-foot {
-      background: rgba(5, 13, 29, 0.74);
-      border-top: 1px solid #163a75;
-      padding: 10px 22px;
-      display: table;
-      width: 100%;
-      font-size: 11px;
-      color: #64748b;
-      font-weight: 600;
-    }
-
-    .foot-l {
-      display: table-cell;
-      text-align: left;
-    }
-
-    .foot-r {
-      display: table-cell;
-      text-align: right;
-      color: #7dd3fc;
-    }
   </style>
 </head>
 
 <body>
-  <div class="xmb-shell">
-    <div class="xmb-top">
-      <div class="xmb-brand">HIEP44 <span>// PLAYSTATION 4</span></div>
-      <div class="ps-symbols">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polygon points="12,4 21,20 3,20"/></svg>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5"><circle cx="12" cy="12" r="8"/></svg>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.5"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
-        <svg viewBox="0 0 24 24" fill="none" stroke="#f472b6" stroke-width="2.5"><rect x="5" y="5" width="14" height="14"/></svg>
-      </div>
+  <div class="container">
+    <div class="header">
+      <h1>HIEP44 • PS4 AUTO JAILBREAK</h1>
+      <p>PLAYSTATION CLASSIC EDITION • FW [5.05] 7.00 - 14.02</p>
     </div>
 
-    <div class="xmb-body">
-      <div class="col-left">
-        <div class="sys-tag">THIẾT BỊ NHẬN DIỆN</div>
-        <div class="fw-hero" id="fw-val">Đang kiểm tra...</div>
-        <div class="gold-badge">GoldHEN v2.4b19.3</div>
-        <div class="meta-line">
-          Hỗ trợ: <b>FW 5.05 &amp; 7.00–14.02</b><br>
-          Cập nhật: <b>29/12/2026</b><br>
-          Chế độ: <b>Tự động (Auto)</b>
-        </div>
-      </div>
-
-      <div class="col-right">
-        <div class="title-main">AUTO JAILBREAK CONSOLE</div>
-        <div class="title-sub">Hệ thống tự động chọn Exploit &amp; nạp GoldHEN theo Firmware</div>
-
-        <div class="steps">
-          <div class="step active" id="st-1">1. Nhận diện FW</div>
-          <div class="step" id="st-2">2. Nạp Exploit</div>
-          <div class="step" id="st-3">3. Kích hoạt HEN</div>
-        </div>
-
-        <div class="status-panel" id="status-box">
-          <div class="status-k">TRẠNG THÁI THỰC THI</div>
-          <div class="info-value" id="msgs">Đang tải GoldHEN v2.4b19.3... Vui lòng chờ</div>
-        </div>
-      </div>
+    <div class="info-card">
+      <div class="info-label">FIRMWARE</div>
+      <div class="info-value" id="fw-val">Đang kiểm tra...</div>
     </div>
 
-    <div class="xmb-foot">
-      <div class="foot-l">Pro Console Host • Lightweight WebKit Engine</div>
-      <div class="foot-r">hiep44.github.io/jb</div>
+    <div class="info-card">
+      <div class="info-label">TẢI TRỌNG</div>
+      <div class="info-value gold">GoldHEN v2.4b19.3</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">NGÀY CẬP NHẬT</div>
+      <div class="info-value">30/12/2026</div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">TRẠNG THÁI</div>
+      <div class="info-value" id="msgs">Đang tải GoldHEN v2.4b19.3... Vui lòng chờ</div>
     </div>
   </div>
 
@@ -304,62 +136,20 @@
 
     var msgs = document.getElementById("msgs");
     var fwVal = document.getElementById("fw-val");
-    var statusBox = document.getElementById("status-box");
-    var st1 = document.getElementById("st-1");
-    var st2 = document.getElementById("st-2");
-    var st3 = document.getElementById("st-3");
-
-    function setErrBox() {
-      if (statusBox) statusBox.style.borderLeftColor = "#ef4444";
-    }
 
     function onScriptError() {
-      setErrBox();
       msgs.className = "info-value error";
       msgs.textContent = "Không tìm thấy nội dung! - Xóa dữ liệu duyệt web và cài lại Cache...";
     }
 
     function showUnsupported() {
-      setErrBox();
-      fwVal.className = "fw-hero error";
+      fwVal.className = "info-value error";
       msgs.className = "info-value error";
       msgs.textContent = "Firmware không được hỗ trợ: " + fwVersion;
     }
 
-    function loadExploit() {
-      try { if (window.gc) window.gc(); } catch (e) { }
-      if (st1) st1.className = "step done";
-      if (st2) st2.className = "step active";
-
-      var script = null;
-      if (fwNum == 5.05 || fwNum == 5.07) {
-        script = document.createElement("script");
-        script.src = "505/exploit.js";
-      } else if (fwNum >= 7.00 && fwNum <= 8.52) {
-        script = document.createElement("script");
-        script.type = "module";
-        script.src = "700/alert.js";
-      } else if (fwNum >= 9.00 && fwNum <= 14.02) {
-        script = document.createElement("script");
-        script.src = "wobkot/main.js";
-      } else {
-        showUnsupported();
-        return;
-      }
-
-      if (script) {
-        script.onload = function () {
-          if (st2) st2.className = "step done";
-          if (st3) st3.className = "step active";
-        };
-        script.onerror = onScriptError;
-        document.head.appendChild(script);
-      }
-    }
-
     if (!isPS4) {
-      setErrBox();
-      fwVal.className = "fw-hero error";
+      fwVal.className = "info-value error";
       fwVal.textContent = "Không phải PS4";
       msgs.className = "info-value error";
       msgs.textContent = "Chỉ hỗ trợ máy PS4 FW 5.05 đến 14.02";
@@ -377,7 +167,25 @@
           showUnsupported();
         }
       } else {
-        setTimeout(loadExploit, 150);
+        var script = null;
+        if (fwNum == 5.05 || fwNum == 5.07) {
+          script = document.createElement("script");
+          script.src = "505/exploit.js";
+        } else if (fwNum >= 7.00 && fwNum <= 8.52) {
+          script = document.createElement("script");
+          script.type = "module";
+          script.src = "700/alert.js";
+        } else if (fwNum >= 9.00 && fwNum <= 14.02) {
+          script = document.createElement("script");
+          script.src = "wobkot/main.js";
+        } else {
+          showUnsupported();
+        }
+
+        if (script) {
+          script.onerror = onScriptError;
+          document.head.appendChild(script);
+        }
       }
     }
   </script>
