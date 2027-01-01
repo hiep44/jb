@@ -15,8 +15,8 @@
     }
 
     body {
-      background-color: #040b18;
-      color: #ffffff;
+      background-color: #030712;
+      color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       min-height: 100vh;
       display: flex;
@@ -27,102 +27,181 @@
       overflow: hidden;
     }
 
-    .container {
+    .card {
       width: 100%;
-      max-width: 650px;
-      background: #08142b;
-      border: 1px solid #163a75;
+      max-width: 640px;
+      background: #0a1628;
+      border: 1px solid #1e3a8a;
       border-top: 4px solid #0070d1;
-      border-radius: 12px;
-      padding: 22px;
-      text-align: center;
+      border-radius: 14px;
+      padding: 24px 26px;
     }
 
-    .header {
-      background: #003791;
-      border-radius: 8px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-    }
-
-    .header h1 {
-      color: #ffffff;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-      text-transform: uppercase;
-    }
-
-    .header p {
-      color: #93c5fd;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .info-card {
-      background: #061b40;
-      border: 1px solid #163a75;
-      border-radius: 8px;
-      padding: 14px 18px;
-      margin-bottom: 10px;
+    .top-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid #172554;
     }
 
-    .info-label {
-      color: #93c5fd;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.5px;
+    .brand-pill {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #0c2d5e;
+      border: 1px solid #0284c7;
+      border-radius: 999px;
+      color: #38bdf8;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
-      white-space: nowrap;
+    }
+
+    .ps-icons {
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 6px;
+    }
+
+    .i-tri { color: #10b981; }
+    .i-cir { color: #ef4444; }
+    .i-crs { color: #38bdf8; }
+    .i-sqr { color: #f472b6; }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #ffffff;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .fw-big {
+      font-size: 26px;
+      font-weight: 900;
+      color: #38bdf8;
+      letter-spacing: 0.5px;
+    }
+
+    .fw-big.error {
+      color: #f87171;
+      font-size: 20px;
+    }
+
+    .specs {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .spec-box {
+      width: 48.5%;
+      background: #061021;
+      border: 1px solid #172554;
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    .spec-k {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #64748b;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .spec-v {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .spec-v.gold {
+      color: #fbbf24;
+    }
+
+    .status-box {
+      background: #040a14;
+      border: 1px solid #1e3a8a;
+      border-left: 4px solid #0070d1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+
+    .status-k {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: #38bdf8;
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
 
     .info-value {
       font-weight: 700;
       font-size: 15px;
       color: #ffffff;
-      text-align: right;
-    }
-
-    .info-value.gold {
-      color: #fbbf24;
     }
 
     .info-value.error {
       color: #f87171;
     }
+
+    .foot {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #475569;
+    }
   </style>
 </head>
 
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>HIEP44 • PS4 AUTO JAILBREAK</h1>
-      <p>PLAYSTATION CLASSIC EDITION • FW [5.05] 7.00 - 14.02</p>
+  <div class="card">
+    <div class="top-row">
+      <div class="brand-pill">HIEP44 • PS4 CLASSIC</div>
+      <div class="ps-icons">
+        <span class="i-tri">△</span>
+        <span class="i-cir">○</span>
+        <span class="i-crs">×</span>
+        <span class="i-sqr">□</span>
+      </div>
     </div>
 
-    <div class="info-card">
-      <div class="info-label">FIRMWARE</div>
-      <div class="info-value" id="fw-val">Đang kiểm tra...</div>
+    <div class="hero">
+      <h1>AUTO JAILBREAK PS4</h1>
+      <div class="fw-big" id="fw-val">Đang kiểm tra...</div>
     </div>
 
-    <div class="info-card">
-      <div class="info-label">TẢI TRỌNG</div>
-      <div class="info-value gold">GoldHEN v2.4b19.3</div>
+    <div class="specs">
+      <div class="spec-box">
+        <div class="spec-k">PAYLOAD</div>
+        <div class="spec-v gold">GoldHEN v2.4b19.3</div>
+      </div>
+      <div class="spec-box">
+        <div class="spec-k">HỖ TRỢ FIRMWARE</div>
+        <div class="spec-v">5.05 &amp; 7.00 – 14.02</div>
+      </div>
     </div>
 
-    <div class="info-card">
-      <div class="info-label">NGÀY CẬP NHẬT</div>
-      <div class="info-value">30/12/2026</div>
-    </div>
-
-    <div class="info-card">
-      <div class="info-label">TRẠNG THÁI</div>
+    <div class="status-box">
+      <div class="status-k">TRẠNG THÁI HỆ THỐNG</div>
       <div class="info-value" id="msgs">Đang tải GoldHEN v2.4b19.3... Vui lòng chờ</div>
     </div>
+
+    <div class="foot">hiep44.github.io/jb • Cập nhật 01/01/2027</div>
   </div>
 
   <script>
@@ -143,13 +222,13 @@
     }
 
     function showUnsupported() {
-      fwVal.className = "info-value error";
+      fwVal.className = "fw-big error";
       msgs.className = "info-value error";
       msgs.textContent = "Firmware không được hỗ trợ: " + fwVersion;
     }
 
     if (!isPS4) {
-      fwVal.className = "info-value error";
+      fwVal.className = "fw-big error";
       fwVal.textContent = "Không phải PS4";
       msgs.className = "info-value error";
       msgs.textContent = "Chỉ hỗ trợ máy PS4 FW 5.05 đến 14.02";
